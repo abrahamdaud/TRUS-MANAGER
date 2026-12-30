@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+      - name: Check
+        run: cargo check -p trus-cli
+      - name: Test core
+        run: cargo test -p trus-core -- --nocapture
+      - name: Build release
+        run: cargo build -p trus-cli --release
+
+  headless-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Headless snapshot
+        run: |
+          cargo run -p trus-cli -- --headless --export-json /tmp/trus.json --export-csv /tmp/trus.csv
+          test -s /tmp/trus.json
+          head -c 200 /tmp/trus.json

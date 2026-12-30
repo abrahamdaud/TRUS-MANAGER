@@ -1,22 +1,25 @@
 # TRUS MANAGER (TreeWatch RS)
 
-Real-time system monitor and task manager for **Windows 10/11** and **Linux**.
+**Satu dashboard TUI** untuk memantau proses, port, file, storage, dan error sistem — Windows 10/11 & Linux.
 
-Single TUI dashboard with tabs: Overview, Processes, Ports, Files, Storage, Errors, Timeline.
+| | |
+|---|---|
+| **Program** | TRUS MANAGER |
+| **Binary** | `trus` |
+| **Repo** | https://github.com/abrahamdaud/TRUS-MANAGER |
+| **Bahasa** | Rust (edition 2021) |
+| **Lisensi** | MIT OR Apache-2.0 |
 
-## Repository
+## Fitur
 
-- **GitHub:** https://github.com/abrahamdaud/TRUS-MANAGER
-- Program name: **TRUS MANAGER** · binary: `trus`
-
-## Status (Phase 0–5)
-
-- Lazy dual-panel directory tree
-- File events layer A (`notify`) + follow mode
-- Processes (sysinfo): sort, filter, detail
-- Ports TCP/UDP (Linux `/proc/net/*` + inode→PID)
-- File events layer B: fanotify (Linux, needs CAP_SYS_ADMIN) + ETW stub (Windows)
-- Open-file snapshot, collector status in header
+1. **Pohon direktori** dual-panel, lazy load, follow mode
+2. **Event file** lapisan A (`notify`) + B (fanotify Linux / kerangka ETW Windows) + PID bila privilege cukup
+3. **Proses** — CPU, memori, filter, sort
+4. **Port TCP/UDP** + pemilik (Linux `/proc`)
+5. **Storage** — volume, % penuh
+6. **Error sistem** — journald / dmesg + penjelasan (bukan auto-fix)
+7. **Alert** ringan (disk, CPU, port listen baru, log critical)
+8. **Ekspor** JSON / CSV (`e` di TUI atau `--headless`)
 
 ## Build
 
@@ -26,6 +29,31 @@ cd TRUS-MANAGER
 cargo build -p trus-cli --release
 ./target/release/trus --single /tmp
 ```
+
+Butuh **Rust ≥ 1.75**.
+
+## CLI
+
+```bash
+trus
+trus --single /home/user
+trus --headless --export-json snap.json --export-csv procs.csv
+sudo trus --single /tmp
+```
+
+## Keys
+
+| Key | Aksi |
+|-----|------|
+| `1`–`7` | Ganti tab |
+| `j`/`k` | Navigasi |
+| `e` | Ekspor snapshot JSON+CSV |
+| `R` | Refresh tab |
+| `q` | Keluar |
+
+## Privilege
+
+Tanpa privilege tinggi program **tetap jalan**; fitur dilabeli TERBATAS.
 
 ## License
 
