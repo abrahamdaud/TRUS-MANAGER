@@ -1,0 +1,13 @@
+[package]
+name = "trus-platform-windows"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Windows-specific collectors for TRUS MANAGER"
+
+[dependencies]
+trus-core = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
