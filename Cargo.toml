@@ -1,0 +1,44 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/tui",
+    "crates/cli",
+    "crates/platform-windows",
+    "crates/platform-linux",
+]
+default-members = ["crates/cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["TRUS MANAGER Contributors"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/abrahamdaud/TRUS-MANAGER"
+description = "TRUS MANAGER (TreeWatch RS) — real-time system monitor and task manager for Windows & Linux"
+rust-version = "1.75"
+
+[workspace.dependencies]
+tokio = { version = "=1.36.0", features = ["rt-multi-thread", "macros", "sync", "time", "fs"] }
+ratatui = "0.26"
+crossterm = "0.27"
+clap = { version = "4.4", features = ["derive", "env"] }
+sysinfo = "=0.30.13"
+notify = "6.1"
+notify-debouncer-full = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+thiserror = "1.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+trus-core = { path = "crates/core" }
+trus-tui = { path = "crates/tui" }
+trus-platform-windows = { path = "crates/platform-windows" }
+trus-platform-linux = { path = "crates/platform-linux" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
